@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris de Freddy</title>
+    <link rel="stylesheet" href="styles.css?v=1.3">
+</head>
+
+<body>
+
+    <header id="header">
+        <h1>🎮 Tetris de Freddy 🍕</h1>
+        <p>¡Competí para alcanzar la mejor puntuación!</p>
+    </header>
+
+    <main id="game-container">
+        <section id="game-area">
+            <canvas id="tetris"></canvas>
+        </section>
+
+        <aside id="game-info">
+
+            <div id="next-piece">
+                <h2>Próxima Pieza</h2>
+                <canvas id="nextPieceCanvas"></canvas>
+            </div>
+
+            <div id="score-display">
+                <h2>Puntuación Actual</h2>
+                <p class="score"><span id="score">0</span></p>
+            </div>
+
+            <div id="controls">
+                <button id="start-button">⏸</button>
+                <button id="reset-button">🔄</button>
+                <button id="configure-controls">🎮</button>
+                <div class="stacked-buttons">
+                    <button id="sound-toggle">🔇</button>
+                    <button id="music-toggle">🎵</button>
+                </div>
+            </div>
+
+        </aside>
+    </main>
+
+    <div id="leaderboard-container">
+        <h2>Mejores Puntuaciones</h2>
+        <table id="leaderboard">
+            <thead>
+                <tr>
+                    <th>Posición</th>
+                    <th>Jugador</th>
+                    <th>Puntuación</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div id="game-over" style="display: none;">
+        <h2>¡Juego Terminado!</h2>
+        <p>Tu puntuación final es: <span id="final-score"></span></p>
+        <button id="save-score">Guardar Puntuación</button>
+    </div>
+
+    <div id="controls-modal" class="modal">
+        <div class="modal-content">
+            <h2>Configurar Controles</h2>
+            <form id="controls-form">
+                <div class="form-group">
+                    <label for="move-left">Mover Izquierda:</label>
+                    <input type="text" id="move-left" value="a" readonly />
+                </div>
+                <div class="form-group">
+                    <label for="move-down">Mover Abajo:</label>
+                    <input type="text" id="move-down" value="s" readonly />
+                </div>
+                <div class="form-group">
+                    <label for="move-right">Mover Derecha:</label>
+                    <input type="text" id="move-right" value="d" readonly />
+                </div>
+                <div class="form-group">
+                    <label for="rotate">Rotar Pieza:</label>
+                    <input type="text" id="rotate" value=" " readonly />
+                </div>
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">✔</button>
+                    <button type="button" id="cancel-config" class="btn-secondary">✖</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+
+    <audio id="background-music" loop>
+        <source src="sounds/Original Nintendo Tetris Theme - Extended 10min.mp3">
+    </audio>
+    <audio id="rotateSound" src="sounds/rotate.wav"></audio>
+    <audio id="lineSound" src="sounds/success.wav"></audio>
+    <audio id="gameoverSound" src="sounds/gameover.wav"></audio>
+
+    <script src="tetris.js"></script>
+
+</body>
+</html>
